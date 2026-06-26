@@ -45,9 +45,3 @@ jobs:
       - name: Show Output
         run: |
           ls -al output
-
-      - name: Upload Audio
-        uses: actions/upload-artifact@v4
-        with:
-          name: output-audio
-          path: output/output.wav
