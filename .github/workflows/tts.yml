@@ -1,0 +1,53 @@
+name: Supertonic TTS
+
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "Text to speech"
+        required: true
+        type: string
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Login to GHCR
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io \
+            -u ${{ github.actor }} \
+            --password-stdin
+
+      - name: Pull Docker Image
+        run: |
+          docker pull ghcr.io/trungnb345-n8n/supertonic:latest
+
+      - name: Create Output Folder
+        run: |
+          mkdir -p output
+
+      - name: Run Supertonic
+        run: |
+          docker run --rm \
+            -e TEXT="${{ github.event.inputs.text }}" \
+            -v ${{ github.workspace }}/output:/app/output \
+            ghcr.io/trungnb345-n8n/supertonic:latest
+
+      - name: Show Output
+        run: |
+          ls -al output
+
+      - name: Upload Audio
+        uses: actions/upload-artifact@v4
+        with:
+          name: output-audio
+          path: output/output.wav
