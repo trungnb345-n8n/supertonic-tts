@@ -32,7 +32,7 @@ today = date.today().strftime("%d/%m/%Y")
 url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendAudio"
 
 with open(path_save_file, "rb") as f:
-    requests.post(
+    response = requests.post(
         url,
         data={
             "chat_id": CHAT_ID,
@@ -42,6 +42,9 @@ with open(path_save_file, "rb") as f:
             "audio": f
         }
     )
+    print("the response from telegram")
+    print(response.text)
+    print("==========================")
 
 
 print(f"Generated {duration[0]:.2f}s of audio")

@@ -40,7 +40,8 @@ jobs:
           docker run --rm \
             -e TEXT="${{ github.event.inputs.text }}" \
             -v ${{ github.workspace }}/output:/app/output \
-            ghcr.io/trungnb345-n8n/supertonic:latest
+            ghcr.io/trungnb345-n8n/supertonic:latest \
+            python /app/main.py
 
       - name: Show Output
         run: |
